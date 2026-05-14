@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    * {
+        @apply box-border;
+    }
+    html,
+    body {
+        @apply p-0 m-0;
+        font-family: "Montserrat", sans-serif;
+    }
+    main {
+        @apply relative flex flex-col m-auto;
+    }
+}
+/*h1, h2, h3, h4, h5, h6 {*/
+/*    @apply text-navy-600*/
+/*}*/
+p, ul, li, a {
+    @apply text-gray-900
+}
+.button {
+    @apply
+    rounded-lg
+    text-white
+    box-border
+    md:ml-4
+    px-8 py-4 md:py-2
+    border
+    transition duration-100 ease-in-out;
+    background-color: #20BFD4;
+}
+.button:first-of-type {
+    @apply ml-0;
+}
+.button.tall {
+    @apply py-8;
+}
+.secondaryButton {
+    @apply
+    bg-transparent
+    border border-current
+    hover:text-green-800
+    hover:bg-green-100
+    hover:border-green-100
+}
+.main-hero .secondaryButton {
+    @apply
+    text-green-700
+}
+.top-banner {
+    height: 30rem;
+    width: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+@media (min-width: 1024px) {
+    .top-banner {
+        height: 40rem;
+    }
+}
+@media (min-width: 1280px) {
+    .top-banner {
+        height: 50rem;
+    }
+}
+.yellowButton {
+    @apply
+    bg-gradient-to-tl from-yellow-400 to-yellow-200
+    border-yellow-400
+    text-blue-800;
+}
+.greenButton {
+    @apply
+    text-white;
+    background: #34D00F;
+    border: #34D00F solid;
+}
+
+.video-frame {
+    height: 0;
+    width: 100%;
+    overflow: hidden;
+    padding-bottom: 56.25%;
+    padding-top: 30px;
+    position: relative;
+}
+.video-frame iframe, .video-frame object, .video-frame embed {
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+}
+
+input {
+    @apply w-full px-4 py-2 transition duration-300 border border-gray-300 rounded text-gray-600
+    bg-white hover:border-gray-400 focus:ring-4 focus:ring-blue-200 focus:border-transparent
+    focus:outline-none appearance-none;
+}
+select {
+    @apply w-full px-4 py-2 transition duration-300 border border-gray-300 rounded text-gray-600
+    bg-white hover:border-gray-400 focus:ring-4 focus:ring-blue-200 focus:border-transparent
+    focus:outline-none appearance-none;
+}
+
+.material-icons {
+    font-family: 'Material Icons';
+    font-weight: normal;
+    font-style: normal;
+    display: inline-block;
+    line-height: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    word-wrap: normal;
+    white-space: nowrap;
+    direction: ltr;
+
+    /* Support for all WebKit browsers. */
+    -webkit-font-smoothing: antialiased;
+    /* Support for Safari and Chrome. */
+    text-rendering: optimizeLegibility;
+
+    /* Support for Firefox. */
+    -moz-osx-font-smoothing: grayscale;
+
+    /* Support for IE. */
+    font-feature-settings: 'liga';
+}
+
+.scroll-snap-x {
+    scroll-snap-type: x mandatory;
+}

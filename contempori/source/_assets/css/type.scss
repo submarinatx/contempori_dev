@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+html {
+    font-size: 62.5%;
+    font-family: 'Open Sans', sans-serif;
+}
+
+$titleLead: 1;
+$subtitleLead: 1.2;
+$baseLead: 1.5;
+
+$typeMap: (
+    display: (minSize: 4.5rem, maxSize: 9.5rem, lead: $titleLead, weight: 600),
+    h1: (minSize: 3.4rem, maxSize: 6.5rem, lead: $titleLead, weight: 600),
+    h2: (minSize: 3rem, maxSize: 5.2rem,lead: $titleLead, weight:600),
+    h3: (minSize: 2.6rem, maxSize: 4.1rem, lead: $subtitleLead, weight: 600),
+    h4: (minSize: 2.2rem, maxSize: 3.3rem, lead: $subtitleLead, weight: 600),
+    h5: (minSize: 2rem, maxSize: 2.6rem, lead: $subtitleLead, weight: 600),
+    h6: (minSize: 1.8rem, maxSize: 2.1rem, lead: $subtitleLead, weight: 600),
+    title: (minSize: 2.6rem, maxSize: 4.1rem, lead: $subtitleLead, weight: 600),
+    course_title: (minSize: 2.2rem, maxSize: 3.3rem, lead: $subtitleLead, weight: 600),
+    course_price: (minSize: 2rem, maxSize: 2.6rem, lead: $subtitleLead, weight: 600),
+    subtitle: (minSize: 1.8rem, maxSize: 2.1rem, lead: $subtitleLead, weight: 600),
+    body_lg: (minSize: 1.8rem, maxSize: 2.1rem, lead: $baseLead, weight: 400, letterSpacing: .05rem),
+    p: (minSize: 1.6rem, maxSize: 1.8rem, lead: $baseLead, weight: 300, letterSpacing: .05rem),
+    input: (minSize: 1.6rem, maxSize: 1.8rem, lead: $baseLead, weight: 300, letterSpacing: .05rem),
+    a: (minSize: 1.6rem, maxSize: 1.8rem, lead: $baseLead, weight: 400, letterSpacing: .05rem),
+    li: (minSize: 1.4rem, maxSize: 1.6rem, lead: $baseLead, weight: 400, letterSpacing: .05rem),
+    body_sm: (minSize: 1.4rem, maxSize: 1.6rem, lead: $baseLead, weight: 300, letterSpacing: .1rem),
+    body_xs: (minSize: 1.2rem, maxSize: 1.2rem, lead: $baseLead, weight: 300, letterSpacing: .1rem),
+    button: (minSize: 1.4rem, maxSize: 1.6rem, lead: $baseLead, weight: 500, letterSpacing: '', textTransform: 'uppercase'),
+    caption: (minSize: 1.2rem, maxSize: 1.4rem, lead: $baseLead, weight: 400, letterSpacing: .1rem, textTransform: 'italic'),
+    overhead: (minSize: 1.2rem, maxSize: 1.3rem, lead: $baseLead, weight: 400, letterSpacing: .1rem, textTransform: 'smallcaps'),
+    error: (minSize: 1rem, maxSize: 1rem, lead: $baseLead, weight: 600, letterSpacing: .2rem, ),
+);
+
+@each $class, $props in $typeMap {
+    @keyframes #{$class} {
+        16% {
+            font-size: map-get($props, minSize);
+        }
+        100% {
+            font-size: map-get($props, maxSize);
+        }
+    };
+    @if str-length($class) <= 2 {
+        #{$class} {
+            --tt-key: #{$class};
+            --tt-ease: ease-in;
+            font-size: map-get($props, maxSize);
+            font-weight: map-get($props, weight);
+            line-height: map-get($props, lead);
+            text-transform: map-get($props, textTransform);
+            letter-spacing: map-get($props, letterSpacing);
+        }
+    } @else {
+        .#{$class} {
+            --tt-key: #{$class};
+            --tt-ease: ease-in;
+            font-size: map-get($props, maxSize);
+            font-weight: map-get($props, weight);
+            line-height: map-get($props, lead);
+            text-transform: map-get($props, textTransform);
+            letter-spacing: map-get($props, letterSpacing);
+        }
+    }
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin-block-start: 0;
+    margin-block-end: 1rem;
+    font-family: "Montserrat", sans-serif;
+}
+
+p {
+    margin-block-start: 0;
+    margin-block-end: 1rem;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+li {
+    &:before {
+        content:'•';
+        margin-right: 1rem;
+    }
+}
+nav > ul > a > li {
+    &:before {
+        content: none;
+        margin-right: 0;
+    }
+}
+
+.course_content > h3 {
+    @extend .subtitle;
+    margin-top: 2rem;
+}
