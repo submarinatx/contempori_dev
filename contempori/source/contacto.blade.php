@@ -22,11 +22,11 @@
                 </div>
                 <div class="border-t mt-20 p-20 pl-0">
                     <h2 class="subtitle">Información bancaria</h2>
-                    <p>BANORTE</p>
+                    <p>BBVA BANCOMER</p>
                     <p>Alexia Domínguez</p>
-                    <p>Tarjeta: 4915-6630-7363-6434</p>
-                    <p>Cuenta: 1090368104</p>
-                    <p class="mb-12">CLABE: 072180010903681040</p>
+                    <p>Tarjeta: 4152-3142-0419-0212</p>
+                    <p>Cuenta: 1502977836</p>
+                    <p class="mb-12">CLABE: 01218001502977836</p>
                     <a href="https://www.paypal.me/alexiadominguez307" class="button tall">Paga en PayPal aquí</a>
                 </div>
             </div>
